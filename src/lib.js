@@ -65,7 +65,7 @@ const HINTS = {
   0x95: 'The message is larger than the broker allows.',
   0x96: 'Message rate limit reached. Slow down or upgrade the plan.',
   0x97: 'A quota (connections, messages or traffic) of this broker / plan is exhausted.',
-  0x9b: 'The requested QoS is not supported by this broker / plan. Try qos: 1 (e.g. ConnectMQ Serverless Free supports QoS up to 1).',
+  0x9b: 'The requested QoS is not supported by this broker / plan. Try qos: 1 and check your plan limits at https://connectmq.com/pricing/.',
   0x9f: 'Too many connection attempts in a short time. Retry later.',
 };
 

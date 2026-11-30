@@ -12,7 +12,7 @@ The action is a self-contained JavaScript action. It runs on Linux, Windows and 
 
 ## Quick start
 
-1. Create a free broker at **[app.connectmq.com](https://app.connectmq.com)**. The **Serverless Free** plan gives you up to 25 connections, QoS 0 and 1, and messages up to 256 KB, with no credit card. QoS 2 needs **Serverless Paid**.
+1. Create a free broker at **[app.connectmq.com](https://app.connectmq.com)**. The **Free** plan gives you 5 concurrent connections, a one-time 10,000 session minutes and messages up to 256 KB, with no credit card. For workflows that publish regularly, **Basic** and **Scale** add monthly session minutes ([pricing](https://connectmq.com/pricing/)).
 2. In the ConnectMQ portal, create a credential and note its **username**, **password** and **client ID**.
 3. In your GitHub repository, go to **Settings → Secrets and variables → Actions** and add these secrets:
    - `MQTT_USERNAME`
@@ -175,9 +175,9 @@ The action reports MQTT 5 reason codes in plain text. Common ones:
 | `Not authorized (0x87)` | The credential may not connect, or may not publish or subscribe to this topic. Check the topic spelling and the ACL. |
 | `Client identifier not valid (0x85)` | On ConnectMQ, `client-id` must be the issued client ID. Keep `client-id-suffix: true`, or set the exact ID with `client-id-suffix: false`. |
 | `Session taken over (0x8E)` | Another client used the same client ID. Keep `client-id-suffix` enabled. |
-| `QoS not supported (0x9B)` | The plan or broker does not support this QoS. Use `qos: 1` (Serverless Free supports QoS up to 1). |
+| `QoS not supported (0x9B)` | The plan or broker does not support this QoS. Try `qos: 1` and check your plan limits on [connectmq.com/pricing](https://connectmq.com/pricing/). |
 | `Quota exceeded (0x97)` / `Message rate too high (0x96)` | A connection, message or rate limit was reached. Reduce the frequency or upgrade the plan. |
-| `Packet too large (0x95)` | The message is bigger than the broker allows (Serverless Free: 256 KB). |
+| `Packet too large (0x95)` | The message is bigger than the broker allows (ConnectMQ plans: 256 KB). |
 | `Host not found` / `Connection refused` | Check `host`, `port` and `protocol`. For ConnectMQ, the pairs are 8883 = mqtts, 1883 = mqtt, 8084 = wss, 8083 = ws. |
 | `TLS error` | You used `mqtts` / `wss` on a non-TLS port, or the broker certificate is not trusted. |
 | `No reply on "..." within Ns` | Nothing was published on `wait-topic` in time. Check that the device is online and replies to the right topic, then increase `wait-timeout-seconds`. |
